@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riya Atole | Projects That Define Craft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --card-bg: #141414;
+            --text-primary: #ffffff;
+            --text-secondary: #999999;
+            --border: rgba(255, 255, 255, 0.1);
+            --accent: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Header / Nav --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 60px;
+            z-index: 100;
+        }
+
+        .nav-logo { font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text-secondary); 
+            font-size: 14px; 
+            transition: 0.3s; 
+        }
+        .nav-links a:hover { color: var(--text-primary); }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 180px 60px 100px 60px;
+            max-width: 1200px;
+        }
+
+        .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 84px);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -3px;
+            margin-bottom: 30px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 550px;
+            margin-bottom: 60px;
+        }
+
+        /* --- Project Grid --- */
+        .project-section {
+            padding: 0 60px 100px 60px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1400px;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 40px;
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-10px);
+        }
+
+        .project-num {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .project-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .project-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: auto;
+        }
+
+        .btn-white {
+            background: white;
+            color: black;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* --- Animations --- */
+       /* 1. THE REVEAL BASE */
+    .reveal {
+        opacity: 0;
+        transform: translateY(100px) scale(0.9) skewY(5deg);
+        filter: blur(10px);
+        transition: 
+            opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+            filter 1.2s ease;
+        will-change: transform, opacity;
+    }
+
+    /* 2. THE ACTIVE STATE (Triggered on Scroll) */
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0) scale(1) skewY(0deg);
+        filter: blur(0px);
+    }
+
+    /* 3. STAGGERED DELAYS FOR GRID ITEMS */
+    /* This makes cards pop in one after another */
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+
+    /* 4. MOUSE HOVER "GLOW" TRANSITION */
+    .project-card, .email-box {
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+    }
+
+    /* Magnetic Lift on Hover */
+    .project-card:hover {
+        transform: translateY(-15px) scale(1.02);
+        border-color: #ffffff;
+        box-shadow: 0 20px 40px rgba(255, 255, 255, 0.05);
+    }
+
+    /* 5. TEXT REVEAL ANIMATION (For Headings) */
+    @keyframes textSwoosh {
+        0% { transform: translateY(100%); clip-path: inset(0 0 100% 0); }
+        100% { transform: translateY(0); clip-path: inset(0 0 0 0); }
+    }
+
+    .hero-title, .section-header h2 {
+        overflow: hidden;
+    }
+
+    .active.hero-title, .active.section-header h2 {
+        animation: textSwoosh 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+        footer {
+            padding: 60px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-secondary);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 1024px) {
+            .project-grid { grid-template-columns: 1fr; }
+            .hero, .project-section, nav { padding: 30px; }
+            .hero { padding-top: 120px; }
+        }
+        .contact-section {
+        position: relative;
+        background-color: #000;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 0 10%;
+        overflow: hidden;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .contact-container {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 60px;
+        width: 100%;
+        max-width: 1200px;
+        z-index: 2;
+    }
+
+    .contact-content h2 {
+        font-size: clamp(3rem, 8vw, 5.5rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -3px;
+        margin: 20px 0;
+        color: #fff;
+    }
+
+    .contact-content p {
+        color: #888;
+        font-size: 1.1rem;
+        max-width: 450px;
+    }
+
+    /* The Email Box */
+    .email-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 60px 40px;
+        align-self: center;
+        transition: var(--transition);
+    }
+
+    .email-card:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .email-link {
+        display: block;
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+
+    /* Decorative Background Lines & Pluses */
+    .line {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.1);
+        z-index: 1;
+    }
+    .line-1 { width: 1px; height: 200%; top: -50%; left: 30%; transform: rotate(45deg); }
+    .line-2 { width: 1px; height: 200%; top: -50%; right: 10%; transform: rotate(45deg); }
+
+    .plus {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.2);
+        font-family: monospace;
+        font-size: 24px;
+        z-index: 1;
+    }
+    .plus-1 { top: 10%; left: 5%; }
+    .plus-2 { bottom: 20%; right: 40%; }
+
+    /* Footer Bar */
+    .bottom-bar {
+        position: absolute;
+        bottom: 40px;
+        left: 0;
+        width: 100%;
+        padding: 0 10%;
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: #555;
+        text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+        .contact-container { grid-template-columns: 1fr; }
+        .email-card { padding: 40px 20px; }
+        .bottom-bar { flex-direction: column; gap: 10px; text-align: center; }
+    }
+    .skills-section {
+        background-color: #000;
+        padding: 140px 8%;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+    }
+
+    .section-header {
+        margin-bottom: 80px;
+    }
+
+    .eyebrow {
+        font-size: 12px;
+        letter-spacing: 3px;
+        color: #666;
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+        font-size: clamp(3rem, 8vw, 5.5rem);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -3px;
+        color: #fff;
+        margin-bottom: 30px;
+    }
+
+    .sub-text {
+        color: #888;
+        font-size: 1.1rem;
+        max-width: 500px;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .skill-card {
+        background: #0d0d0d;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .skill-card:hover {
+        border-color: rgba(255, 255, 255, 0.3);
+        background: #111;
+        transform: translateY(-5px);
+    }
+
+    .skill-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .skill-type {
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: #555;
+        font-weight: 600;
+    }
+
+    /* Decorative Background Lines & Pluses */
+    .bg-elements .line {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.05);
+        z-index: 1;
+    }
+    .l-diag { 
+        width: 1px; height: 200%; 
+        top: -50%; left: 20%; 
+        transform: rotate(45deg); 
+    }
+
+    .plus {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.15);
+        font-size: 24px;
+        font-family: monospace;
+        z-index: 1;
+    }
+    .p-top-left { top: 10%; left: 5%; }
+    .p-bottom-mid { bottom: 20%; left: 45%; }
+
+    /* Staggered entry for the 3-column layout */
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+
+    /* Responsive adjustments */
+    @media (max-width: 1100px) {
+        .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+        .skills-grid { grid-template-columns: 1fr; }
+        .skill-card { padding: 30px; }
+        .skill-name { font-size: 1.2rem; }
+    }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo">Riya Atole</div>
+        <div class="nav-links">
+            <a href="projects.html">Projects</a>
+            <a href="skills.html">Skills</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <span class="label reveal">Portfolio 2026</span>
+        <h1 class="reveal stagger-1">Projects that <br> define craft</h1>
+        <p class="reveal stagger-2">A curated collection of real-world websites built for clients, each with a unique purpose and attention to detail.</p>
+    </header>
+    <div id="projects.html">
+
+    <section class="project-section">
+        <div class="project-grid">
+            <div class="project-card reveal stagger-1">
+                <div>
+                    <span class="project-num">PROJECT 01</span>
+                    <h3>BabyTots Website</h3>
+                    <p>A modern e-commerce platform for baby products featuring clean design, intuitive navigation, and seamless shopping experiences.</p>
+                </div>
+                <div class="card-actions">
+                    <a href="https://babytots.in" class="btn-white">View Live</a>
+                </div>
+            </div>
+
+            <div class="project-card reveal stagger-2">
+                <div>
+                    <span class="project-num">PROJECT 02</span>
+                    <h3>Fresh Roots Impex</h3>
+                    <p>Corporate website for an agricultural import/export company with professional design and comprehensive product showcases.</p>
+                </div>
+                <div class="card-actions">
+                    <a href="https://freshrootsimpex.com" class="btn-white">View Live</a>
+                </div>
+            </div>
+
+            <div class="project-card reveal stagger-3">
+                <div>
+                    <span class="project-num">PROJECT 03</span>
+                    <h3>Agriculture Website</h3>
+                    <p>An informative agriculture platform built with responsive design principles, showcasing farming products and services.</p>
+                </div>
+                <div class="card-actions">
+                    <a href="https://riyaatole22-prog.github.io/agri/" class="btn-white">View Live</a>
+                    <a href="#" class="btn-outline">Source</a>
+                </div>
+            </div>
+        </div>
+        </section>
+        </div>
+    </section>
+    <div id="skills.html">
+    <section id="skills" class="skills-section">
+    <div class="bg-elements">
+        <div class="line l-diag"></div>
+        <span class="plus p-top-left">+</span>
+        <span class="plus p-bottom-mid">+</span>
+    </div>
+
+    <div class="container reveal">
+        <div class="section-header">
+            <span class="eyebrow">EXPERTISE</span>
+            <h2>Tools of <br> the trade</h2>
+            <p class="sub-text">Technologies and methodologies I use to bring ideas to life.</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card reveal stagger-1">
+                <span class="skill-name">HTML</span>
+                <span class="skill-type">CORE</span>
+            </div>
+
+            <div class="skill-card reveal stagger-2">
+                <span class="skill-name">CSS</span>
+                <span class="skill-type">CORE</span>
+            </div>
+
+            <div class="skill-card reveal stagger-3">
+                <span class="skill-name">JavaScript</span>
+                <span class="skill-type">CORE</span>
+            </div>
+
+            <div class="skill-card reveal stagger-1">
+                <span class="skill-name">WordPress</span>
+                <span class="skill-type">PLATFORM</span>
+            </div>
+
+            <div class="skill-card reveal stagger-2">
+                <span class="skill-name">Responsive Design</span>
+                <span class="skill-type">PRACTICE</span>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+
+    <div id="contact.html">
+<section id="contact" class="contact-section">
+    <div class="line line-1"></div>
+    <div class="line line-2"></div>
+    <div class="plus plus-1">+</div>
+    <div class="plus plus-2">+</div>
+
+    <div class="contact-container reveal">
+        <div class="contact-content">
+            <span class="label">CONTACT</span>
+            <h2>Let's build <br> something</h2>
+            <p>I'm currently available for freelance work and new opportunities. Let's create something exceptional together.</p>
+        </div>
+
+        <div class="email-card reveal stagger-1">
+            <span class="label">EMAIL</span>
+            <a href="mailto:riyaatole22@gmail.com" class="email-link">riyaatole22@gmail.com</a>
+        </div>
+    </div>
+    </section>
+    </div>
+    
+    <footer class="bottom-bar">
+        <div class="footer-left">© 2026 RIYA ATOLE</div>
+        <div class="footer-right">FRONTEND WEB DEVELOPER</div>
+    </footer>
+</section>
+    <script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+        const animationOptions = {
+        threshold: 0.1, // Trigger when 10% of element is visible
+        rootMargin: "0px 0px -50px 0px" // Trigger slightly before it hits the viewport
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                // Optional: Stop observing after it animates once
+                // revealObserver.unobserve(entry.target); 
+            }
+        });
+    }, animationOptions);
+
+    // Apply to all elements with 'reveal' class
+    document.querySelectorAll('.reveal').forEach(el => {
+        revealObserver.observe(el);
+    });
+
+    // SMOOTH SCROLL RE-IMPLEMENTATION
+    // Modern browsers support smooth scroll, but this ensures a "weighty" feel
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+    </script>
+</body>
+</html>
